@@ -6,15 +6,23 @@
 
 typedef struct Atividade *AtividadePtr;
 
+// Função que aloca memória para uma atividade
 AtividadePtr criarAtividade(int codigo, int capacidade, const char *nome);
-EstudantePtr buscarEstudanteEmAtividade(AtividadePtr atividade, const int matricula);
+
 void imprimirDados(AtividadePtr atividade);
 void imprimirRelatorio(AtividadePtr atividade);
+
 int inscreverEstudante(AtividadePtr atividade, EstudantePtr estudante);
-int removerEstudanteAtividade(AtividadePtr atividade, const int matricula);
+EstudantePtr buscarEstudanteEmAtividade(AtividadePtr atividade, const int matricula);
 int promoverFilaEspera(AtividadePtr atividade, EstudantePtr *promovido);
-void destruirAtividade(AtividadePtr atividade);
+int removerEstudanteAtividade(AtividadePtr atividade, const int matricula);
+
 int aumentarCapacidade(AtividadePtr atividade, const int incremento);
+
+// Libera memória de atividade
+void destruirAtividade(AtividadePtr atividade);
+
+// Getters
 int getCodigo(AtividadePtr atividade);
 int getCapacidade(AtividadePtr atividade);
 int getQntEspera(AtividadePtr atividade);

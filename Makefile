@@ -18,8 +18,9 @@ CC=gcc
 
 # Flags for compiler
 CC_FLAGS=-c         \
-         -W         \
+         -Wextra    \
          -Wall      \
+		 -Wpedantic\
          -std=c11   \
          -pedantic  \
 		 -O3        \

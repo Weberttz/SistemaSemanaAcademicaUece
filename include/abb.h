@@ -4,13 +4,10 @@
 #include "avl.h"
 
 /*
- * TAD Arvore Binaria - Aula 15
+ * TAD Arvore Binaria
  *
  * O usuario conhece o tipo NoArvore, mas seus campos ficam ocultos.
  * Cada no guarda um inteiro e pode ter ate dois filhos.
- *
- * ATENCAO: esta e uma arvore binaria comum, NAO uma arvore de busca.
- * A posicao de cada filho e definida explicitamente pelo programa.
  */
 
 NoArvore *inserirAtividadeNaArvore(NoArvore *raiz, AtividadePtr atividade);
