@@ -64,12 +64,12 @@ static int isVazia(FilaPtr f)
     return (f->inicio == NULL);
 }
 
-int imprimirFila(FilaPtr f)
+void imprimirFila(FilaPtr f)
 {
     No *aux = f->inicio;
 
     if (isVazia(f))
-        return 0;
+        return;
 
     EstudantePtr estudante;
     while (aux != NULL)
@@ -78,8 +78,6 @@ int imprimirFila(FilaPtr f)
         printf("%d ", getMatricula(estudante));
         aux = aux->prox;
     }
-
-    return 1;
 }
 
 int inserirFila(FilaPtr f, EstudantePtr estudante)

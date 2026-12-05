@@ -229,10 +229,7 @@ EstadoComando executarInscritos(NoArvore *raiz)
 
     printf("INSCRITOS %d %d ", codigo, getInscritos(atividade));
 
-    int resultado = imprimirLista(getLista(atividade));
-
-    if (!resultado)
-        printf("%d", resultado);
+    imprimirLista(getLista(atividade));
 
     printf("\n");
 
@@ -258,11 +255,7 @@ EstadoComando executarEspera(NoArvore *raiz)
     }
 
     printf("ESPERA %d %d ", codigo, getQntEspera(atividade));
-    int resultado = imprimirFila(getFila(atividade));
-
-    if (!resultado)
-        printf("%d", resultado);
-
+    imprimirFila(getFila(atividade));
     printf("\n");
 
     return CONTINUAR;

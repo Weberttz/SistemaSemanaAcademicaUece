@@ -96,12 +96,12 @@ int inserirNoFinal(ListaPtr l, EstudantePtr estudante)
     return 1;
 }
 
-int imprimirLista(ListaPtr l)
+void imprimirLista(ListaPtr l)
 {
     No *aux = l->inicio;
 
     if (listaVazia(l))
-        return 0;
+        return;
 
     EstudantePtr estudante;
     while (aux != NULL)
@@ -110,8 +110,6 @@ int imprimirLista(ListaPtr l)
         printf("%d ", getMatricula(estudante));
         aux = aux->prox;
     }
-
-    return 1;
 }
 
 int removerInscritoLista(ListaPtr l, const int matricula)

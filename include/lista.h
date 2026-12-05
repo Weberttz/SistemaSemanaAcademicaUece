@@ -11,7 +11,7 @@ typedef struct No No;
 // Função que incializa uma nova lista encadeada
 ListaPtr criarLista(void);
 int inserirNoFinal(ListaPtr l, EstudantePtr estudante);
-int imprimirLista(ListaPtr l);
+void imprimirLista(ListaPtr l);
 int removerInscritoLista(ListaPtr l, const int matricula);
 void destruirLista(ListaPtr *l);
 

@@ -7,7 +7,7 @@ typedef struct Fila *FilaPtr;
 
 FilaPtr criarFila(void);
 EstudantePtr buscarEstudanteEmFila(FilaPtr fila, const int matricula);
-int imprimirFila(FilaPtr f); 
+void imprimirFila(FilaPtr f); 
 int inserirFila(FilaPtr f, EstudantePtr estudante);
 int removerFila(FilaPtr f, EstudantePtr *removido);
 int removerEsperaFila(FilaPtr f, const int matricula);
