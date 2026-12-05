@@ -15,7 +15,6 @@ typedef struct ListaInscritos
 {
     No *inicio;
     No *fim;
-    size_t tamanho;
 } ListaInscritos;
 
 static int inicializarLista(ListaPtr l);
@@ -62,7 +61,6 @@ static int inicializarLista(ListaPtr l)
 {
     l->inicio = NULL;
     l->fim = NULL;
-    l->tamanho = 0;
     return 1;
 }
 
@@ -73,13 +71,8 @@ static int listaVazia(ListaPtr l)
 
 int inserirNoFinal(ListaPtr l, EstudantePtr estudante)
 {
-    No *no_busca = buscarElemento(l, getMatricula(estudante));
-    if (no_busca != NULL)
-    {
-        printf("ERRO ALUNO_DUPLICADO\n");
+    if(l == NULL || estudante == NULL)  
         return 0;
-    }
-
     No *novo = malloc(sizeof(No));
     if (novo == NULL)
     {
@@ -177,7 +170,6 @@ static int deletarTudoLista(ListaPtr l)
 
     l->inicio = NULL;
     l->fim = NULL;
-    l->tamanho = 0;
 
     return 1;
 }
