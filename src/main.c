@@ -6,41 +6,49 @@
 
 #define MAX_CARACTERES 100
 
-typedef enum {
+typedef enum
+{
     CONTINUAR,
     ENCERRAR
 } EstadoComando;
 
-void imprimirErroParametros(void) {
+void imprimirErroParametros(void)
+{
     printf("ERRO PARAMETROS\n");
 }
 
-EstadoComando executarArvore(NoArvore *raiz){
+EstadoComando executarArvore(NoArvore *raiz)
+{
     printf("ARVORE %d %d\n", getQntAtividade(raiz), altura(raiz));
     return CONTINUAR;
 }
 
-EstadoComando executarHistorico(HistoricoPtr historicoPtr){
+EstadoComando executarHistorico(HistoricoPtr historicoPtr)
+{
     imprimirHistorico(historicoPtr);
     return CONTINUAR;
 }
 
 /* CRIAR a c titulo */
-EstadoComando executarCriar(NoArvore **raiz, HistoricoPtr historicoPtr) {
+EstadoComando executarCriar(NoArvore **raiz, HistoricoPtr historicoPtr)
+{
     int codigo, capacidade;
     char titulo[MAX_CARACTERES];
 
-    if (scanf("%d %d %99s", &codigo, &capacidade, titulo) != 3) {
+    if (scanf("%d %d %99s", &codigo, &capacidade, titulo) != 3)
+    {
         imprimirErroParametros();
         return CONTINUAR;
     }
 
-    if(capacidade <= 0 || codigo <= 0){
+    if (capacidade <= 0 || codigo <= 0)
+    {
         imprimirErroParametros();
         return CONTINUAR;
     }
 
-    if (buscarAtividade(*raiz, codigo) != NULL) {
+    if (buscarAtividade(*raiz, codigo) != NULL)
+    {
         printf("ERRO ATIVIDADE_EXISTE\n");
         return CONTINUAR;
     }
@@ -60,30 +68,35 @@ EstadoComando executarCriar(NoArvore **raiz, HistoricoPtr historicoPtr) {
 }
 
 /* INSCREVER a m nome */
-EstadoComando executarInscrever(NoArvore *raiz, HistoricoPtr historicoPtr) {
+EstadoComando executarInscrever(NoArvore *raiz, HistoricoPtr historicoPtr)
+{
     int codigo, matricula;
     char nome[MAX_CARACTERES];
 
-    if (scanf("%d %d %99s", &codigo, &matricula, nome) != 3) {
+    if (scanf("%d %d %99s", &codigo, &matricula, nome) != 3)
+    {
         imprimirErroParametros();
         return CONTINUAR;
     }
 
-    if(matricula <= 0 || codigo <= 0){
+    if (matricula <= 0 || codigo <= 0)
+    {
         imprimirErroParametros();
         return CONTINUAR;
     }
 
     AtividadePtr atividade = buscarAtividade(raiz, codigo);
 
-    if (atividade == NULL) {
+    if (atividade == NULL)
+    {
         printf("ERRO ATIVIDADE_INEXISTENTE\n");
         return CONTINUAR;
     }
 
     EstudantePtr e = buscarEstudanteEmAtividade(atividade, matricula);
 
-    if(e != NULL){
+    if (e != NULL)
+    {
         printf("ERRO ALUNO_DUPLICADO\n");
         return CONTINUAR;
     }
@@ -95,15 +108,18 @@ EstadoComando executarInscrever(NoArvore *raiz, HistoricoPtr historicoPtr) {
 
     int resultado = inscreverEstudante(atividade, estudante);
 
-    if (resultado == 1) {
+    if (resultado == 1)
+    {
         printf("OK INSCRITO %d %d\n", codigo, matricula);
         registrarEvento(historicoPtr, "INSCRICAO", codigo, matricula);
     }
-    else if (resultado == 2) {
+    else if (resultado == 2)
+    {
         printf("OK ESPERA %d %d %d\n", codigo, matricula, getQntEspera(atividade));
         registrarEvento(historicoPtr, "ENTRADA_ESPERA", codigo, matricula);
     }
-    else {
+    else
+    {
         free(estudante);
     }
 
@@ -111,39 +127,53 @@ EstadoComando executarInscrever(NoArvore *raiz, HistoricoPtr historicoPtr) {
 }
 
 /* CANCELAR a m */
-EstadoComando executarCancelar(NoArvore *raiz, HistoricoPtr historicoPtr){
+EstadoComando executarCancelar(NoArvore *raiz, HistoricoPtr historicoPtr)
+{
     int codigo, matricula;
 
-    if (scanf("%d %d", &codigo, &matricula) != 2) {
+    if (scanf("%d %d", &codigo, &matricula) != 2)
+    {
+        imprimirErroParametros();
+        return CONTINUAR;
+    }
+
+    if(codigo <= 0 || matricula <= 0){
         imprimirErroParametros();
         return CONTINUAR;
     }
 
     AtividadePtr atividade = buscarAtividade(raiz, codigo);
 
-    if(atividade == NULL){
+    if (atividade == NULL)
+    {
         printf("ERRO ATIVIDADE_INEXISTENTE\n");
         return CONTINUAR;
     }
 
     int resultado_cacelar = removerEstudanteAtividade(atividade, matricula);
 
-    if(!resultado_cacelar){
+    if (!resultado_cacelar)
+    {
         printf("ERRO ALUNO_NAO_ENCONTRADO\n");
         return CONTINUAR;
     }
 
-    if(resultado_cacelar == 1) {
+    if (resultado_cacelar == 1)
+    {
         printf("OK CANCELADO_INSCRITO %d %d\n", codigo, matricula);
         registrarEvento(historicoPtr, "CANCEL_INSCRICAO", codigo, matricula);
-        
+
         EstudantePtr promovido;
         int promocao = promoverFilaEspera(atividade, &promovido);
 
-        if(promocao) printf("PROMOVIDO %d %d\n", codigo, getMatricula(promovido));
-        registrarEvento(historicoPtr, "PROMOCAO", codigo, getMatricula(promovido));
+        if (promocao)
+        {
+            printf("PROMOVIDO %d %d\n", codigo, getMatricula(promovido));
+            registrarEvento(historicoPtr, "PROMOCAO", codigo, getMatricula(promovido));
+        }
     }
-    else if(resultado_cacelar == 2) {
+    else if (resultado_cacelar == 2)
+    {
         printf("OK CANCELADO_ESPERA %d %d\n", codigo, matricula);
         registrarEvento(historicoPtr, "CANCEL_ESPERA", codigo, matricula);
     }
@@ -152,16 +182,24 @@ EstadoComando executarCancelar(NoArvore *raiz, HistoricoPtr historicoPtr){
 }
 
 /* BUSCAR a */
-EstadoComando executarBuscar(NoArvore *raiz) {
+EstadoComando executarBuscar(NoArvore *raiz)
+{
     int codigo;
 
-    if (scanf("%d", &codigo) != 1) {
+    if (scanf("%d", &codigo) != 1)
+    {
+        imprimirErroParametros();
+        return CONTINUAR;
+    }
+
+    if(codigo <= 0){
         imprimirErroParametros();
         return CONTINUAR;
     }
 
     AtividadePtr atividade = buscarAtividade(raiz, codigo);
-    if (atividade == NULL) {
+    if (atividade == NULL)
+    {
         printf("ERRO ATIVIDADE_INEXISTENTE\n");
         return CONTINUAR;
     }
@@ -171,17 +209,20 @@ EstadoComando executarBuscar(NoArvore *raiz) {
 }
 
 /* INSCRITOS a */
-EstadoComando executarInscritos(NoArvore *raiz) {
+EstadoComando executarInscritos(NoArvore *raiz)
+{
     int codigo;
 
-    if (scanf("%d", &codigo) != 1 || codigo <= 0) {
+    if (scanf("%d", &codigo) != 1 || codigo <= 0)
+    {
         imprimirErroParametros();
         return CONTINUAR;
     }
 
     AtividadePtr atividade = buscarAtividade(raiz, codigo);
 
-    if (atividade == NULL) {
+    if (atividade == NULL)
+    {
         printf("ERRO ATIVIDADE_INEXISTENTE\n");
         return CONTINUAR;
     }
@@ -199,16 +240,19 @@ EstadoComando executarInscritos(NoArvore *raiz) {
 }
 
 /* ESPERA a */
-EstadoComando executarEspera(NoArvore *raiz){
+EstadoComando executarEspera(NoArvore *raiz)
+{
     int codigo;
-    if (scanf("%d", &codigo) != 1 || codigo <= 0) {
+    if (scanf("%d", &codigo) != 1 || codigo <= 0)
+    {
         imprimirErroParametros();
         return CONTINUAR;
     }
 
     AtividadePtr atividade = buscarAtividade(raiz, codigo);
 
-    if (atividade == NULL) {
+    if (atividade == NULL)
+    {
         printf("ERRO ATIVIDADE_INEXISTENTE\n");
         return CONTINUAR;
     }
@@ -220,42 +264,51 @@ EstadoComando executarEspera(NoArvore *raiz){
         printf("%d", resultado);
 
     printf("\n");
-     
+
     return CONTINUAR;
 }
 
 /* AUMENTAR a d */
-EstadoComando executarAumentar(NoArvore *raiz, HistoricoPtr historicoPtr) {
+EstadoComando executarAumentar(NoArvore *raiz, HistoricoPtr historicoPtr)
+{
     int codigo, incremento;
 
-    if (scanf("%d %d", &codigo, &incremento) != 2) {
+    if (scanf("%d %d", &codigo, &incremento) != 2)
+    {
         imprimirErroParametros();
         return CONTINUAR;
     }
 
-    if(codigo <= 0 || incremento <= 0){
+    if (codigo <= 0 || incremento <= 0)
+    {
         imprimirErroParametros();
         return CONTINUAR;
     }
 
     AtividadePtr atividade = buscarAtividade(raiz, codigo);
 
-    if (atividade == NULL){
+    if (atividade == NULL)
+    {
         printf("ERRO ATIVIDADE_INEXISTENTE\n");
         return CONTINUAR;
     }
 
     int resultado = aumentarCapacidade(atividade, incremento);
 
-    if (resultado) {
+    if (resultado)
+    {
+        int espera = getQntEspera(atividade);
+        int k = incremento < espera ? incremento : espera;
         printf("OK AUMENTAR %d %d %d\n",
-               codigo, getCapacidade(atividade), incremento);
+               codigo, getCapacidade(atividade), k);
         registrarEvento(historicoPtr, "AUMENTO_CAPACIDADE", codigo, 0);
 
         // promoção de k alunos dps do incremento, sendo enviado aos registros.
-        for(int i=0; i<incremento; i++){
+        for (int i = 0; i < k; i++)
+        {
             EstudantePtr promovido;
-            if(promoverFilaEspera(atividade, &promovido)){
+            if (promoverFilaEspera(atividade, &promovido))
+            {
                 registrarEvento(historicoPtr, "PROMOCAO", codigo, getMatricula(promovido));
                 printf("PROMOVIDO %d %d\n", codigo, getMatricula(promovido));
             }
@@ -265,21 +318,24 @@ EstadoComando executarAumentar(NoArvore *raiz, HistoricoPtr historicoPtr) {
     return CONTINUAR;
 }
 
-EstadoComando executarRelatorio(NoArvore *raiz){
+EstadoComando executarRelatorio(NoArvore *raiz)
+{
     printf("RELATORIO %d\n", getQntAtividade(raiz));
     listarAtividades(raiz, "RESUMO");
     return CONTINUAR;
 }
 
 /* Interpretador de comandos */
-EstadoComando executarComando(const char *comando, NoArvore **raiz, HistoricoPtr historicoPtr) {
-    if (strcmp(comando, "CRIAR") == 0){
+EstadoComando executarComando(const char *comando, NoArvore **raiz, HistoricoPtr historicoPtr)
+{
+    if (strcmp(comando, "CRIAR") == 0)
+    {
         return executarCriar(raiz, historicoPtr);
     }
 
     if (strcmp(comando, "INSCREVER") == 0)
         return executarInscrever(*raiz, historicoPtr);
-    
+
     if (strcmp(comando, "CANCELAR") == 0)
         return executarCancelar(*raiz, historicoPtr);
 
@@ -295,7 +351,8 @@ EstadoComando executarComando(const char *comando, NoArvore **raiz, HistoricoPtr
     if (strcmp(comando, "ESPERA") == 0)
         return executarEspera(*raiz);
 
-    if (strcmp(comando, "LISTAR") == 0) {
+    if (strcmp(comando, "LISTAR") == 0)
+    {
         printf("LISTAR %d\n", getQntAtividade(*raiz));
         listarAtividades(*raiz, "ATIVIDADE");
         return CONTINUAR;
@@ -310,7 +367,8 @@ EstadoComando executarComando(const char *comando, NoArvore **raiz, HistoricoPtr
     if (strcmp(comando, "RELATORIO") == 0)
         return executarRelatorio(*raiz);
 
-    if (strcmp(comando, "FIM") == 0){
+    if (strcmp(comando, "FIM") == 0)
+    {
         printf("FIM");
         return ENCERRAR;
     }
@@ -319,12 +377,14 @@ EstadoComando executarComando(const char *comando, NoArvore **raiz, HistoricoPtr
     return ENCERRAR;
 }
 
-int main(void) {
+int main(void)
+{
     char comando[MAX_CARACTERES];
     NoArvore *raiz = NULL;
     HistoricoPtr historico = criarHistorico();
 
-    while (scanf("%99s", comando) == 1) {
+    while (scanf("%99s", comando) == 1)
+    {
         EstadoComando estado = executarComando(comando, &raiz, historico);
 
         if (estado == ENCERRAR)
