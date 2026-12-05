@@ -71,7 +71,7 @@ static int listaVazia(ListaPtr l)
 
 int inserirNoFinal(ListaPtr l, EstudantePtr estudante)
 {
-    if(l == NULL || estudante == NULL)  
+    if (l == NULL || estudante == NULL)
         return 0;
     No *novo = malloc(sizeof(No));
     if (novo == NULL)
@@ -128,6 +128,8 @@ int removerInscritoLista(ListaPtr l, const int matricula)
     if (l->inicio == alvo)
     {
         l->inicio = alvo->prox;
+        if (l->inicio == NULL)
+            l->fim = NULL;
         free(alvo->estudante);
         free(alvo);
         alvo = NULL;

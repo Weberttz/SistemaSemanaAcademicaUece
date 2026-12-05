@@ -132,6 +132,8 @@ int removerEsperaFila(FilaPtr f, const int matricula)
     if (f->inicio == alvo)
     {
         f->inicio = alvo->prox;
+        if (f->inicio == NULL)
+            f->fim = NULL;
         free(alvo->estudante);
         free(alvo);
         alvo = NULL;
