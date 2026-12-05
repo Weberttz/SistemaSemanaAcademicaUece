@@ -1,2 +1,4 @@
 exec.sh
+/bin    
+/objects
 manifesto.json

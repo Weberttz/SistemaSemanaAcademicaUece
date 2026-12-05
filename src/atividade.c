@@ -127,6 +127,10 @@ int getCapacidade(AtividadePtr atividade){
     return atividade->capacidade;
 }
 
+int getInscritos(AtividadePtr atividade){
+    return atividade->qntInscritos;
+}
+
 int getQntEspera(AtividadePtr atividade){
     return atividade->qntEspera;
 }

@@ -26,6 +26,7 @@ void destruirAtividade(AtividadePtr atividade);
 int getCodigo(AtividadePtr atividade);
 int getCapacidade(AtividadePtr atividade);
 int getQntEspera(AtividadePtr atividade);
+int getInscritos(AtividadePtr Atividade);
 ListaPtr getLista(AtividadePtr atividade);
 FilaPtr getFila(AtividadePtr atividade);
 
