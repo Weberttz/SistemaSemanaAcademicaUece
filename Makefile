@@ -32,7 +32,7 @@ RM = rm -rf
 #
 # Compilation and linking
 #
-all: checkEmpty objFolder binFolder $(PROJ_NAME)
+all: checkEmpty objFolder $(PROJ_NAME)
 
 checkEmpty:
 	@ if [ -z "$(C_SOURCE)" ]; then \
