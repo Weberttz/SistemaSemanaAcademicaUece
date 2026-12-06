@@ -13,19 +13,8 @@ AtividadePtr buscarAtividade(const NoArvore *raiz, const int codigo) {
     return buscarAtividade(codigo < c ? raiz->esq : raiz->dir, codigo);
 }
 
-
 int altura(const NoArvore *raiz) {
-    if (raiz == NULL) {
-        return -1;
-    }
-
-    int alturaEsquerda = altura(raiz->esq);
-    int alturaDireita = altura(raiz->dir);
-    int maior = alturaEsquerda > alturaDireita
-                    ? alturaEsquerda
-                    : alturaDireita;
-
-    return 1 + maior;
+    return raiz == NULL ? -1 : raiz->alt;
 }
 
 static void emOrdem(const NoArvore *raiz, const char *titulo) {
