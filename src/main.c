@@ -1,8 +1,8 @@
-#include "../include/abb.h"
+#include "abb.h"
+#include "historico.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "../include/historico.h"
 
 #define MAX_CARACTERES 100
 

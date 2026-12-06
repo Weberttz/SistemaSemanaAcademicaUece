@@ -1,5 +1,5 @@
-#include "../include/atividade.h"
-#include "../include/fila.h"
+#include "atividade.h"
+#include "fila.h"
 #include <stdio.h>
 #include <stdlib.h>
 

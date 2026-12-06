@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "../include/abb.h"
-#include "../include/atividade.h"
-#include "../include/no_arvore.h"
+#include "abb.h"
+#include "atividade.h"
+#include "no_arvore.h"
 
 
 AtividadePtr buscarAtividade(const NoArvore *raiz, const int codigo) {

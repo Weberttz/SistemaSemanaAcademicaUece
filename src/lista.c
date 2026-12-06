@@ -1,4 +1,4 @@
-#include "../include/lista.h"
+#include "lista.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

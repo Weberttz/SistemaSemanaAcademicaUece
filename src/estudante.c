@@ -1,4 +1,4 @@
-#include "../include/estudante.h"
+#include "estudante.h"
 #include <stdio.h>
 #include <stdlib.h>
 

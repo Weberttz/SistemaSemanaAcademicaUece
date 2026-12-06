@@ -1,7 +1,7 @@
 #include <stdlib.h>
-#include "../include/avl.h"
-#include "../include/no_arvore.h"
-#include "../include/atividade.h"
+#include "avl.h"
+#include "no_arvore.h"
+#include "atividade.h"
 
 
 static int alturaNo(const NoArvore *no) {
