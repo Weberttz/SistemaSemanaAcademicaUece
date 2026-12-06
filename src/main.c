@@ -367,7 +367,7 @@ EstadoComando executarComando(const char *comando, NoArvore **raiz, HistoricoPtr
     }
 
     imprimirErroParametros();
-    return ENCERRAR;
+    return CONTINUAR;
 }
 
 int main(void)
