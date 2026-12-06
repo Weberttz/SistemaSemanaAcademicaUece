@@ -209,7 +209,7 @@ EstadoComando executarBuscar(NoArvore *raiz)
 }
 
 /* REMOVER a */
-EstadoComando executarRemover(NoArvore *raiz, HistoricoPtr historicoPtr)
+EstadoComando executarRemover(NoArvore **raiz, HistoricoPtr historicoPtr)
 {
     int codigo;
 
@@ -224,13 +224,13 @@ EstadoComando executarRemover(NoArvore *raiz, HistoricoPtr historicoPtr)
         return CONTINUAR;
     }
 
-    AtividadePtr atividade = buscarAtividade(raiz, codigo);
+    AtividadePtr atividade = buscarAtividade(*raiz, codigo);
     if (atividade == NULL)
     {
         printf("ERRO ATIVIDADE_INEXISTENTE\n");
         return CONTINUAR;
     }
-    raiz = removerAtividadeDaArvore(raiz, codigo);
+    *raiz = removerAtividadeDaArvore(*raiz, codigo);
 
     printf("OK REMOVIDO %d\n", codigo);
     registrarEvento(historicoPtr, "REMOCAO", codigo, 0);
@@ -375,7 +375,7 @@ EstadoComando executarComando(const char *comando, NoArvore **raiz, HistoricoPtr
         return executarEspera(*raiz);
 
     if (strcmp(comando, "REMOVER") == 0)
-        return executarRemover(*raiz, historicoPtr);
+        return executarRemover(raiz, historicoPtr);
 
     if (strcmp(comando, "LISTAR") == 0)
     {
