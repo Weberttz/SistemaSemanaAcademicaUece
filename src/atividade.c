@@ -37,7 +37,7 @@ AtividadePtr criarAtividade(int codigo, int capacidade, const char *nome){
     atividade->fila = criarFila();
     if (atividade->fila == NULL)
     {
-        destruirLista(atividade->lista);
+        destruirLista(&atividade->lista);
         free(atividade);
         return NULL;
     }
@@ -56,7 +56,7 @@ EstudantePtr buscarEstudanteEmAtividade(AtividadePtr atividade, const int matric
 
 int removerEstudanteAtividade(AtividadePtr atividade, const int matricula){
     if (atividade == NULL)
-        return NULL;
+        return 0;
 
     if (removerInscritoLista(atividade->lista, matricula))
     {
