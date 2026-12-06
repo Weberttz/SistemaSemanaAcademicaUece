@@ -6,6 +6,7 @@ typedef struct No No;
 typedef struct Fila *FilaPtr;
 
 FilaPtr criarFila(void);
+EstudantePtr consultarPrimeiro(FilaPtr fila);
 EstudantePtr buscarEstudanteEmFila(FilaPtr fila, const int matricula);
 void imprimirFila(FilaPtr f); 
 int inserirFila(FilaPtr f, EstudantePtr estudante);

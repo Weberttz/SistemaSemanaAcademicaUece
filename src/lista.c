@@ -19,20 +19,6 @@ typedef struct ListaInscritos
 
 static int inicializarLista(ListaPtr l);
 
-static No *buscarElemento(ListaPtr l, int matricula)
-{
-    No *aux = l->inicio;
-
-    while (aux != NULL)
-    {
-        if (getMatricula(aux->estudante) == matricula)
-            return aux;
-        aux = aux->prox;
-    }
-
-    return NULL;
-}
-
 EstudantePtr buscarEstudanteEmLista(ListaPtr l, int matricula)
 {
     No *aux = l->inicio;
@@ -114,41 +100,36 @@ void imprimirLista(ListaPtr l)
 
 int removerInscritoLista(ListaPtr l, const int matricula)
 {
-    No *alvo = buscarElemento(l, matricula);
-    No *aux = l->inicio;
-
-    if (alvo == NULL)
-    {
+    if (l == NULL)
         return 0;
+
+    No *atual = l->inicio;
+    No *anterior = NULL;
+
+    while (atual != NULL)
+    {
+        if (getMatricula(atual->estudante) == matricula)
+            break;
+
+        anterior = atual;
+        atual = atual->prox;
     }
 
-    // Se alvo está no início da lista, libera corretamente
-    if (l->inicio == alvo)
-    {
-        l->inicio = alvo->prox;
-        if (l->inicio == NULL)
-            l->fim = NULL;
-        free(alvo->estudante);
-        free(alvo);
-        alvo = NULL;
-        return 1;
-    }
-
-    // Se alvo está na cauda da lista
-    while (aux != NULL && aux->prox != alvo)
-    {
-        aux = aux->prox;
-    }
-
-    if (aux == NULL)
-    {
+    if (atual == NULL)
         return 0;
-    }
-    aux->prox = alvo->prox;
-    free(alvo->estudante);
-    free(alvo);
-    if (aux->prox == NULL)
-        l->fim = aux;
+
+    // Remoção do início
+    if (anterior == NULL)
+        l->inicio = atual->prox;
+    else
+        anterior->prox = atual->prox;
+
+    // Remoção do último nó
+    if (atual == l->fim)
+        l->fim = anterior;
+
+    free(atual->estudante);
+    free(atual);
 
     return 1;
 }

@@ -60,20 +60,34 @@ int removerEstudanteAtividade(AtividadePtr atividade, const int matricula){
     return 0;
 }
 
-int promoverFilaEspera(AtividadePtr atividade, EstudantePtr *promovido){
-    EstudantePtr estudante;
-    // Se conseguiu remover da fila
-    if(removerFila(atividade->fila, &estudante)){
-        atividade->qntEspera--;
-        // retorna estudante que foi removido, ele será promovido
-        *promovido = estudante;
-        // Se conseguiu inserir na lista de inscritos
-        if(inserirNoFinal(atividade->lista, estudante)){
-            atividade->qntInscritos++;
-            return 1;
-        }
-    }
-    return 0;
+int promoverFilaEspera(AtividadePtr atividade, EstudantePtr *promovido)
+{
+    if (atividade == NULL || promovido == NULL)
+        return 0;
+
+    *promovido = NULL;
+
+    EstudantePtr estudante = consultarPrimeiro(atividade->fila);
+    EstudantePtr removido;
+
+    if (estudante == NULL)
+        return 0;
+
+    if (atividade->qntInscritos >= atividade->capacidade)
+        return 0;
+
+    if (!inserirNoFinal(atividade->lista, estudante))
+        return 0;
+
+    // A fila não está vazia, portanto a remoção terá sucesso.
+    removerFila(atividade->fila, &removido);
+
+    atividade->qntInscritos++;
+    atividade->qntEspera--;
+
+    *promovido = estudante;
+
+    return 1;
 }
 
 void imprimirDados(AtividadePtr atividade){

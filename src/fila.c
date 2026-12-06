@@ -40,6 +40,13 @@ FilaPtr criarFila(void)
     return f;
 }
 
+EstudantePtr consultarPrimeiro(FilaPtr fila){
+    if (fila == NULL || fila->inicio == NULL)
+        return NULL;
+
+    return fila->inicio->estudante;
+}
+
 EstudantePtr buscarEstudanteEmFila(FilaPtr fila, const int matricula)
 {
     No *aux = fila->inicio;
@@ -83,6 +90,9 @@ void imprimirFila(FilaPtr f)
 int inserirFila(FilaPtr f, EstudantePtr estudante)
 {
     No *novoNo = malloc(sizeof(No));
+
+    if(novoNo == NULL) return 0;
+    
     novoNo->estudante = estudante;
     novoNo->prox = NULL;
 
