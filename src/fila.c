@@ -189,10 +189,11 @@ static int deletarTudoFila(FilaPtr f)
 
 int destruirFila(FilaPtr f)
 {
+    if (f == NULL)
+        return 0;
+
     deletarTudoFila(f);
-    f->inicio = NULL;
-    f->fim = NULL;
     free(f);
-    f = NULL;
+
     return 1;
 }

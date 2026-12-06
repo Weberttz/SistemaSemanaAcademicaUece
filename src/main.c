@@ -52,13 +52,19 @@ EstadoComando executarCriar(NoArvore **raiz, HistoricoPtr historicoPtr)
         printf("ERRO ATIVIDADE_EXISTE\n");
         return CONTINUAR;
     }
-
+    int quantidadeAnterior = getQntAtividade(*raiz);
     AtividadePtr atividade = criarAtividade(codigo, capacidade, titulo);
 
     if (atividade == NULL)
         return ENCERRAR;
 
     *raiz = inserirAtividadeNaArvore(*raiz, atividade);
+
+    if (getQntAtividade(*raiz) == quantidadeAnterior)
+    {
+        destruirAtividade(atividade);
+        return ENCERRAR;
+    }
 
     registrarEvento(historicoPtr, "CADASTRO", codigo, 0);
 
@@ -137,7 +143,8 @@ EstadoComando executarCancelar(NoArvore *raiz, HistoricoPtr historicoPtr)
         return CONTINUAR;
     }
 
-    if(codigo <= 0 || matricula <= 0){
+    if (codigo <= 0 || matricula <= 0)
+    {
         imprimirErroParametros();
         return CONTINUAR;
     }
@@ -192,7 +199,8 @@ EstadoComando executarBuscar(NoArvore *raiz)
         return CONTINUAR;
     }
 
-    if(codigo <= 0){
+    if (codigo <= 0)
+    {
         imprimirErroParametros();
         return CONTINUAR;
     }
@@ -219,7 +227,8 @@ EstadoComando executarRemover(NoArvore **raiz, HistoricoPtr historicoPtr)
         return CONTINUAR;
     }
 
-    if(codigo <= 0){
+    if (codigo <= 0)
+    {
         imprimirErroParametros();
         return CONTINUAR;
     }

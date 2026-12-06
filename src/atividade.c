@@ -29,30 +29,43 @@ AtividadePtr criarAtividade(int codigo, int capacidade, const char *nome){
     atividade->qntInscritos = 0;
     snprintf(atividade->titulo, MAX_CARACTERES, "%s", nome); 
     atividade->lista = criarLista();
+     if (atividade->lista == NULL)
+    {
+        free(atividade);
+        return NULL;
+    }
     atividade->fila = criarFila();
+    if (atividade->fila == NULL)
+    {
+        destruirLista(atividade->lista);
+        free(atividade);
+        return NULL;
+    }
 
     return atividade;
 }
 
 EstudantePtr buscarEstudanteEmAtividade(AtividadePtr atividade, const int matricula){
+    if (atividade == NULL)
+        return NULL;
     EstudantePtr estudanteLista = buscarEstudanteEmLista(atividade->lista, matricula);
-    EstudantePtr estudanteFila = buscarEstudanteEmFila(atividade->fila, matricula);
-    
     if(estudanteLista != NULL) return estudanteLista;
-    if(estudanteFila != NULL) return estudanteFila;
-
-    return NULL;
+    
+    return buscarEstudanteEmFila(atividade->fila, matricula);
 }
 
 int removerEstudanteAtividade(AtividadePtr atividade, const int matricula){
-    int resultado_lista = removerInscritoLista(atividade->lista, matricula);
-    int resultado_fila = removerEsperaFila(atividade->fila, matricula);
+    if (atividade == NULL)
+        return NULL;
 
-    if(resultado_lista) {
+    if (removerInscritoLista(atividade->lista, matricula))
+    {
         atividade->qntInscritos--;
         return 1;
     }
-    if(resultado_fila) {
+
+    if (removerEsperaFila(atividade->fila, matricula))
+    {
         atividade->qntEspera--;
         return 2;
     }
