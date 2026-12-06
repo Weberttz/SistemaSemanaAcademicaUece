@@ -23,7 +23,7 @@ CC_FLAGS=-c         \
 		 -Wpedantic\
          -std=c11   \
          -pedantic  \
-		 -O3        \
+		 -O2        \
 		 -I ./include
 
 # Command used at clean target

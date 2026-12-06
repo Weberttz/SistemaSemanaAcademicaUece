@@ -66,6 +66,7 @@ Os comandos devem ser informados em letras maiúsculas, um por linha. Os código
 | `ARVORE` | Exibe a quantidade de atividades e a altura da árvore. |
 | `HISTORICO` | Exibe os eventos registrados em ordem cronológica. |
 | `RELATORIO` | Exibe um resumo das atividades, suas capacidades e quantidades de inscritos e de estudantes em espera. |
+| `REMOVER a` | Remove atividade indexada à árvore. |
 | `FIM` | Encerra a execução e libera a memória das estruturas. |
 
 A mesma matrícula pode participar de atividades distintas, mas não pode estar inscrita ou aguardando mais de uma vez na mesma atividade. O histórico registra as operações bem-sucedidas, e não as consultas.
@@ -159,7 +160,6 @@ O script `gerar_test.sh` é opcional e sobrescreve `tests/t06.in`; não é neces
 - Títulos e nomes são limitados a 99 caracteres e não admitem espaços.
 - A leitura atual utiliza `scanf()`. Comandos com argumentos ausentes, excedentes ou malformados podem não ser rejeitados integralmente antes de uma alteração de estado.
 - Valores que ultrapassem a faixa do tipo `int`, assim como falhas de alocação de memória em determinadas operações, não são tratados integralmente.
-- A remoção de atividades da árvore não é disponibilizada como comando do sistema, pois é uma funcionalidade opcional no enunciado.
 
 ## Documentação
 
