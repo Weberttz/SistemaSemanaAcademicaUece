@@ -40,7 +40,8 @@ static int validarEvento(const char *tipo,
     }
 
     if (strcmp(tipo, "CADASTRO") == 0 ||
-        strcmp(tipo, "AUMENTO_CAPACIDADE") == 0) {
+        strcmp(tipo, "AUMENTO_CAPACIDADE") == 0 ||
+        strcmp(tipo, "REMOCAO") == 0) {
         return matricula == 0;
     }
 
@@ -58,8 +59,8 @@ static int validarEvento(const char *tipo,
 
 int registrarEvento(HistoricoPtr historico,
                     const char *tipo,
-                    int codigoAtividade,
-                    int matricula) {
+                    const int codigoAtividade,
+                    const int matricula) {
 
     if (historico == NULL ||
         !validarEvento(tipo, codigoAtividade, matricula)) {

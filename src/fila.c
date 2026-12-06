@@ -16,7 +16,7 @@ typedef struct Fila
 
 static void inicializarFila(FilaPtr f);
 
-static No *buscarElementoEmFila(FilaPtr l, int matricula)
+static No *buscarElementoEmFila(FilaPtr l,const int matricula)
 {
     No *aux = l->inicio;
 

@@ -7,8 +7,8 @@ HistoricoPtr criarHistorico();
 
 int registrarEvento(HistoricoPtr historico,
                     const char *tipo,
-                    int codigoAtividade,
-                    int matricula);
+                    const int codigoAtividade,
+                    const int matricula);
 
 // imprimir os eventos em ordem cronologica
 void imprimirHistorico(const HistoricoPtr historico);
